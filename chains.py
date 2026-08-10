@@ -64,17 +64,5 @@ revisor = actor_prompt_template.partial(
 ) | llm.bind_tools(tools=[ReviseAnswer], tool_choice="ReviseAnswer")
 
 
-if __name__ == "__main__":
-    human_message = HumanMessage(
-        content="Write about cat behavior."
-        " most liked cats also."
-    )
-    chain = (
-        first_responder_prompt_template
-        | llm.bind_tools(tools=[AnswerQuestion], tool_choice="AnswerQuestion")
-        | parser_pydantic
-    )
 
-    res = chain.invoke(input={"messages": [human_message]})
-    print(res)
 
